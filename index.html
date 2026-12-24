@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip of the Tongue</title>
+<meta name="description" content="Ten unfinished idioms a day. Type the missing word, use up to three hints, and see how many you can finish.">
+<link rel="canonical" href="https://tip-of-tongue.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20104%22%3E%3Cg%20stroke%3D%22%231F2A44%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23FFC766%22%20d%3D%22M24%2046L27%2017Q29%2011%2035%2014L54%2028ZM96%2046L93%2017Q91%2011%2085%2014L66%2028Z%22/%3E%3Cellipse%20fill%3D%22%23FFC766%22%20cx%3D%2260%22%20cy%3D%2262%22%20rx%3D%2247%22%20ry%3D%2237%22/%3E%3Cpath%20fill%3D%22%23FF6B6B%22%20stroke-width%3D%223%22%20d%3D%22M54%2070h12v8a6%206%200%200%201-12%200z%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2257%22%20r%3D%226.5%22%20fill%3D%22%231F2A44%22/%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2257%22%20r%3D%226.5%22%20fill%3D%22%231F2A44%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFF8E8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tip of the Tongue">
+<meta property="og:description" content="Ten unfinished idioms a day. Type the missing word, use up to three hints, and see how many you can finish.">
+<meta property="og:url" content="https://tip-of-tongue.com/">
+<meta property="og:image" content="https://tip-of-tongue.com/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tip of the Tongue">
+<meta name="twitter:description" content="Ten unfinished idioms a day. Type the missing word, use up to three hints, and see how many you can finish.">
+<meta name="twitter:image" content="https://tip-of-tongue.com/card.png">
+<meta name="twitter:image:alt" content="Tip of the Tongue: an idiom with its last word missing, next to an orange cat sticking its tongue out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One visual world, light only: a bright sticker sheet. Cream dotted paper, white panels with a navy outline and a hard drop edge, squishy pill buttons in sky blue and yellow, and Blep the orange cat reacting above the card. Green, yellow and navy squares are only ever results. */
+:root{color-scheme:light;
+  --paper:#FFF8E8; --check:rgba(31,42,68,.1); --ink:#1F2A44; --muted:#5E6B85; --card:#FFFFFF;
+  --blue:#6EC1FF; --blue-deep:#1C6FC4; --blue-soft:#D6EEFF; --butter:#FFD23F; --butter-soft:#FFF1BF; --mint:#7FDDA4; --mint-deep:#4FC283;
+  --orange:#FF8A3D; --fur:#FFC766; --peach:#FF9A6B; --red:#FF6B6B;
+  --display:"Bagel Fat One","Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;
+  --body:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:500 1rem/1.45 var(--body);-webkit-text-size-adjust:100%;background-color:var(--paper);
+  background-image:radial-gradient(var(--check) 2px,transparent 2.6px);background-size:22px 22px}
+main{max-width:31rem;margin:0 auto;padding:1.1rem 1rem 3rem;display:flex;flex-direction:column;gap:1.2rem}
+button,a.btn{font:600 1.05rem/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:1.75rem;box-shadow:0 .4rem 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:3rem;padding:0 1.3rem;border:3px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 .3rem 0 var(--ink);transition:transform .06s,box-shadow .06s}
+.btn:active:not(:disabled){transform:translateY(.22rem);box-shadow:0 .08rem 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.blue{background:var(--blue)} .btn.butter{background:var(--butter)} .btn.mint{background:var(--mint)} .btn.small{min-height:2.5rem;padding:0 1rem;font-size:.95rem}
+.ico{width:1.35rem;height:1.35rem;flex:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;fill:#fff}
+.ico.star.on{fill:var(--butter)} .ico.heart.on{fill:var(--red)} .ico:not(.on){opacity:.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center}
+.top h1{margin:0;font:400 clamp(1.9rem,8.6vw,2.6rem)/1 var(--display);color:var(--orange);letter-spacing:.01em;-webkit-text-stroke:.3rem var(--ink);paint-order:stroke fill;text-shadow:0 .18rem 0 var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem}
+.modes{display:inline-flex;padding:.2rem;border:3px solid var(--ink);border-radius:999px;background:var(--card)}
+.modes button{border:0;background:transparent;color:var(--muted);padding:.5rem .9rem;border-radius:999px}
+.modes button[aria-pressed="true"]{background:var(--blue-soft);color:var(--ink)}
+.streak{padding:.42rem .8rem;border:3px solid var(--ink);border-radius:999px;background:var(--butter);font-weight:600;white-space:nowrap}
+</style>
+<header class="top">
+  <h1>Tip of the Tongue</h1>
+  <div class="bar">
+    <div class="modes" role="group" aria-label="Game mode">
+      <button type="button" id="tab-daily" aria-pressed="true">Today</button>
+      <button type="button" id="tab-endless" aria-pressed="false">Endless</button>
+    </div>
+    <span class="streak" id="streak" hidden></span>
+  </div>
+</header>
+
+<style>
+.pal-row{display:flex;align-items:center;gap:.9rem;padding:0 .4rem;margin-bottom:-.2rem}
+.pal{width:6rem;flex:none}
+.pal svg{display:block;width:100%;overflow:visible}
+.pal .fur,.pal .ear{fill:var(--fur);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.pal .ear-in,.pal .blush{fill:var(--peach)} .pal .blush{opacity:.75}
+.pal .eyes-idle circle{fill:var(--ink)} .pal .eyes-idle .glint{fill:#fff}
+.pal .whisk,.pal .mouth,.pal .mouth-sad,.pal .eyes-happy,.pal .eyes-sad{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pal .tongue{fill:var(--red);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.pal .tear{fill:#A9DCFF;stroke:var(--ink);stroke-width:1.6}
+.pal .spark{fill:var(--butter);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.pal .eyes-happy,.pal .eyes-sad,.pal .mouth-sad,.pal .tear,.pal .sparks{display:none}
+.pal[data-mood="happy"] .eyes-idle,.pal[data-mood="sad"] .eyes-idle,.pal[data-mood="sad"] .mouth,.pal[data-mood="sad"] .tongue{display:none}
+.pal[data-mood="happy"] .eyes-happy,.pal[data-mood="happy"] .sparks,.pal[data-mood="sad"] .eyes-sad,.pal[data-mood="sad"] .mouth-sad,.pal[data-mood="sad"] .tear{display:block}
+.pal .body{transform-origin:60px 100px;animation:bob 2.8s ease-in-out infinite}
+.pal[data-mood="happy"] .body{animation:hop .55s ease-out 2}
+.pal[data-mood="oops"] .body{animation:wobble .42s}
+.pal[data-mood="sad"] .body{animation:none;transform:scaleY(.95)}
+.pal .spark{transform-box:fill-box;transform-origin:center;animation:twinkle .7s ease-out backwards}
+.pal .s2{animation-delay:.12s} .pal .s3{animation-delay:.24s}
+.say{position:relative;flex:1;min-height:3.4rem;display:flex;align-items:center;margin:0;padding:.7rem 1rem;background:var(--card);border:3px solid var(--ink);border-radius:1.3rem;font-weight:500;line-height:1.3}
+.say::before{content:"";position:absolute;left:-.55rem;top:50%;width:.9rem;height:.9rem;margin-top:-.45rem;background:var(--card);border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);border-radius:0 0 0 .2rem}
+@keyframes bob{50%{transform:translateY(-3px) scaleY(1.02)}}
+@keyframes hop{30%{transform:translateY(-14px) scale(.96,1.06)}60%{transform:translateY(0) scale(1.06,.93)}}
+@keyframes wobble{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes twinkle{from{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.3)}}
+
+#play{display:flex;flex-direction:column;gap:1.1rem}
+.strip{display:flex;align-items:center;justify-content:center;gap:.45rem .8rem;flex-wrap:wrap}
+.strip .grp{display:inline-flex;align-items:center;gap:.28rem}
+.sq{width:1.35rem;height:1.35rem;border:2.5px solid var(--ink);border-radius:.45rem;background:var(--card);flex:none}
+.sq.g{background:var(--mint)} .sq.y{background:var(--butter)} .sq.r{background:var(--ink)}
+.sq.now{background:var(--blue);animation:pulse 1.2s ease-in-out infinite}
+.strip .tally{padding:.3rem .75rem;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-variant-numeric:tabular-nums}
+.card{position:relative;padding:2rem 1.15rem 1.35rem;text-align:center}
+.count{position:absolute;top:-1.05rem;left:50%;transform:translateX(-50%);margin:0;padding:.28rem .95rem;border:3px solid var(--ink);border-radius:999px;background:var(--butter);font-size:.85rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.field{position:relative}
+.idiom{margin:0;font:600 clamp(1.6rem,6.4vw,2.2rem)/1.62 var(--body);text-wrap:balance}
+.word{display:inline-block;white-space:nowrap;margin:0 .08em}
+.tile{display:inline-block;width:1.42em;height:1.56em;line-height:calc(1.56em - 5px);margin:0 .06em .16em;border:2.5px solid var(--ink);border-radius:.36em;background:var(--card);box-shadow:0 .16em 0 var(--ink);font-size:.7em;font-weight:700;text-align:center;text-transform:uppercase}
+.word.long .tile{font-size:.56em}
+.tile.lock{background:var(--butter)}
+.tile.pop{animation:pop .16s ease-out}
+.tile.g,.tile.y,.tile.r{animation:flip .36s ease-out backwards;animation-delay:calc(var(--k)*55ms)}
+.tile.g{background:var(--mint)} .tile.y{background:var(--butter)} .tile.r{background:var(--ink);color:#fff}
+.field:focus-within .tile.next{background:var(--blue);animation:blink 1.1s steps(2,start) infinite}
+.word.shake{animation:shake .42s}
+.word.shake .tile{background:var(--ink);color:#fff}
+#entry{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;cursor:text;z-index:1}
+.tap{margin:.5rem 0 0;font-size:.9rem;color:var(--blue-deep);font-weight:600}
+.field:focus-within + .tap{visibility:hidden}
+.meaning{margin:1rem auto 0;max-width:24rem;padding:.65rem 1rem .75rem;background:var(--butter-soft);border:2.5px dashed var(--ink);border-radius:1rem;transform:rotate(-1deg)}
+.meaning b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem;margin-top:1.25rem}
+#next{position:relative;overflow:hidden;min-width:11rem}
+#next.auto::before{content:"";position:absolute;inset:0;background:var(--mint-deep);transform-origin:left;animation:fill var(--auto,5s) linear forwards}
+#next span{position:relative}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@keyframes pop{from{transform:scale(.7)}60%{transform:scale(1.12)}}
+@keyframes flip{from{transform:rotateX(90deg);background:var(--card)}60%{transform:scale(1.1)}}
+@keyframes blink{50%{background:var(--card)}}
+@keyframes shake{20%{transform:translateX(-.2em)}40%{transform:translateX(.2em)}60%{transform:translateX(-.12em)}80%{transform:translateX(.08em)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<section id="play" aria-label="Game">
+  <div class="pal-row">
+    <div class="pal" id="pal-play" data-mood="idle"></div>
+    <p class="say" id="note" aria-live="polite"></p>
+  </div>
+  <div class="strip" id="strip"></div>
+  <form class="panel card" id="form" autocomplete="off" novalidate>
+    <p class="count" id="count"></p>
+    <div class="field">
+      <p class="idiom" id="idiom"></p>
+      <input id="entry" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Missing word">
+    </div>
+    <p class="tap" id="tap">Tap the blanks and start typing</p>
+    <div class="meaning" id="meaning" hidden><b>It means</b><span id="meaning-text"></span></div>
+    <div class="actions">
+      <button class="btn blue" type="submit" id="guess">Guess</button>
+      <button class="btn butter" type="button" id="hint">Hint</button>
+      <button class="btn small" type="button" id="skip">Skip</button>
+      <button class="btn mint" type="button" id="next" hidden><span id="next-label">Next idiom</span></button>
+    </div>
+  </form>
+</section>
+
+<style>
+#result{display:flex;flex-direction:column;gap:1.2rem}
+.scorecard{position:relative;padding:2rem 1.15rem 1.35rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.scorecard > *{margin:0}
+.score{font:400 clamp(4.6rem,24vw,6.6rem)/.95 var(--display);color:var(--butter);-webkit-text-stroke:.5rem var(--ink);paint-order:stroke fill;text-shadow:0 .32rem 0 var(--ink);font-variant-numeric:tabular-nums}
+.score .of{color:var(--blue)}
+.strip.big{gap:.3rem}
+.strip.big .sq{width:1.5rem;height:1.5rem;border-radius:.5rem}
+.legend{font-size:.9rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.6rem;width:100%}
+.stats div{display:flex;flex-direction:column;padding:.55rem .4rem;border:2.5px solid var(--ink);border-radius:1rem}
+.stats div:nth-child(4n+1){background:var(--butter-soft)} .stats div:nth-child(4n+2){background:var(--blue-soft)} .stats div:nth-child(4n+3){background:#FFE3D1} .stats div:nth-child(4n){background:#DDF6E8}
+.stats dt{font-size:.82rem;color:var(--muted);order:2}
+.stats dd{margin:0;font:400 1.6rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.share{padding:1.1rem 1.15rem 1.35rem;border-style:dashed}
+.share pre{margin:0;font:500 1rem/1.55 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
+.share .actions{justify-content:flex-start}
+.after{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem}
+.nextup{margin:0;padding:.45rem .9rem;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-variant-numeric:tabular-nums}
+.reviewcard{padding:1.2rem 1.15rem 1.35rem}
+.reviewcard h2{margin:0 0 .9rem;font:400 1.4rem/1.2 var(--display)}
+.review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.review li{display:grid;grid-template-columns:1.35rem 1fr;gap:.1rem .7rem;align-items:start}
+.review .sq{margin-top:.15rem}
+.review p{margin:0}
+.review .full{font-weight:600}
+.review .full b{color:var(--blue-deep);font-weight:700}
+.review .mean{grid-column:2;color:var(--muted);font-size:.95rem;font-weight:400}
+</style>
+<section id="result" aria-label="Your score" hidden>
+  <div class="pal-row">
+    <div class="pal" id="pal-result" data-mood="idle"></div>
+    <p class="say" id="r-rank"></p>
+  </div>
+  <div class="panel scorecard">
+    <p class="count" id="r-eyebrow"></p>
+    <p class="score"><span id="r-score"></span><span class="of" id="r-of"></span></p>
+    <div class="strip big" id="r-grid"></div>
+    <p class="legend" id="r-legend">Green is first try, yellow is second try, dark is a miss.</p>
+    <dl class="stats" id="r-stats"></dl>
+  </div>
+  <div class="panel share">
+    <pre id="r-text"></pre>
+    <div class="actions">
+      <a class="btn blue" id="tweet" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet">Post on X</a>
+      <button class="btn butter" type="button" id="copy">Copy score</button>
+    </div>
+  </div>
+  <div class="after">
+    <p class="nextup" id="r-next"></p>
+    <button class="btn mint" type="button" id="r-more"></button>
+    <button class="btn small" type="button" id="r-back" hidden>Back to today's score</button>
+  </div>
+  <div class="panel reviewcard" id="r-review">
+    <h2 id="r-list-title"></h2>
+    <ol class="review" id="r-list"></ol>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- Settings ---------- */
+// Link added to every shared score. Set it to wherever the game lives.
+const SHARE_URL = "https://tip-of-tongue.com/";
+// Puzzle #1 falls on this local date (year, month index, day).
+const EPOCH = Date.UTC(2026, 11, 24);
+const HINTS = 3, TRIES = 2, DAILY_N = 10, LIVES = 3;
+// Seconds the Next button counts down after a correct answer before moving on by itself.
+const AUTO_S = 5;
+
+/* ---------- Idiom bank ----------
+   One idiom per line: text with _ where the missing word goes | answer | meaning.
+   Each day uses 3 easy, 4 medium and 3 hard. Adding or removing lines reshuffles future days. */
+const EASY = `
+Break the _|ice|Get strangers talking and ease the tension
+It was a piece of _|cake|Very easy to do
+Once in a blue _|moon|Very rarely
+Hit the nail on the _|head|Describe something exactly right
+Let the cat out of the _|bag|Reveal a secret by accident
+Feeling under the _|weather|Slightly ill
+Spill the _|beans|Give away a secret
+Costs an arm and a _|leg|Is extremely expensive
+Better late than _|never|Doing it late beats not doing it at all
+Kill two birds with one _|stone|Solve two problems with a single action
+The early bird catches the _|worm|Whoever starts first gets the advantage
+Actions speak louder than _|words|What you do matters more than what you say
+Don't judge a book by its _|cover|Appearances can mislead
+A blessing in _|disguise|Something good that looked bad at first
+Bite the _|bullet|Face something unpleasant with courage
+No use crying over spilled _|milk|Don't be upset about what can't be undone
+Every cloud has a silver _|lining|Every bad situation has some good in it
+It takes two to _|tango|Both people share the responsibility
+Speak of the _|devil|The person we were just discussing has appeared
+The ball is in your _|court|It's your turn to act
+When pigs _|fly|Never
+Add fuel to the _|fire|Make a bad situation worse
+Back to square _|one|Start again from the beginning
+Barking up the wrong _|tree|Blaming or chasing the wrong thing
+Beat around the _|bush|Avoid saying something directly
+Curiosity killed the _|cat|Being too nosy gets you in trouble
+Don't put all your eggs in one _|basket|Don't risk everything on a single plan
+Easier said than _|done|Harder to do than to talk about
+Get cold _|feet|Lose your nerve before a big commitment
+Give someone the cold _|shoulder|Ignore someone on purpose
+Jump on the _|bandwagon|Join something because it is popular
+Keep your fingers _|crossed|Hope for good luck
+Let sleeping dogs _|lie|Leave an old problem alone
+On cloud _|nine|Extremely happy
+Rome wasn't built in a _|day|Great things take time
+Sit on the _|fence|Avoid choosing between two options
+Steal someone's _|thunder|Take the attention or credit meant for someone else
+Take it with a grain of _|salt|Don't believe it completely
+Through thick and _|thin|In good times and bad
+An apple a day keeps the doctor _|away|Healthy habits prevent illness
+Birds of a feather flock _|together|Similar people stick with each other
+Don't count your chickens before they _|hatch|Don't assume success before it happens
+Great minds think _|alike|Clever people often have the same idea
+Honesty is the best _|policy|Telling the truth is the wisest choice
+Practice makes _|perfect|Repetition is how you improve
+The grass is always greener on the other _|side|Other people's lives always look better than yours
+You can't teach an old dog new _|tricks|Long-held habits are hard to change
+Like two peas in a _|pod|Nearly identical
+Burn the midnight _|oil|Work late into the night
+The best thing since sliced _|bread|A wonderful new invention
+Bite off more than you can _|chew|Take on more than you can handle
+Go the extra _|mile|Make more effort than expected
+Hit the ground _|running|Start something with energy and speed
+It's raining cats and _|dogs|Raining very heavily
+Wear your heart on your _|sleeve|Show your feelings openly
+A penny for your _|thoughts|Tell me what you're thinking about
+The elephant in the _|room|An obvious problem nobody wants to discuss
+Read between the _|lines|Find the hidden meaning
+The best of both _|worlds|The advantages of two different things at once
+Throw in the _|towel|Give up
+Just the tip of the _|iceberg|A small visible part of a much bigger problem
+Ignorance is _|bliss|Not knowing can be more comfortable
+No pain, no _|gain|Results require hard work
+Look before you _|leap|Think before you act
+Laughter is the best _|medicine|Being cheerful helps you heal
+Money doesn't grow on _|trees|Cash is limited, so spend it carefully
+Out of sight, out of _|mind|You forget what you don't see
+Slow and steady wins the _|race|Patience and consistency beat speed
+The pen is mightier than the _|sword|Writing is more powerful than force
+Two wrongs don't make a _|right|A second bad act doesn't fix the first
+You can't have your cake and eat it _|too|You can't have it both ways
+Time flies when you're having _|fun|Enjoyable moments pass quickly
+Sleep like a _|log|Sleep very deeply
+In hot _|water|In trouble
+Up in the _|air|Still undecided
+`;
+const MEDIUM = `
+A dime a _|dozen|Very common and not worth much
+A drop in the _|bucket|A tiny amount compared with what's needed
+A leopard can't change its _|spots|People can't change their basic nature
+Bury the _|hatchet|End a quarrel and make peace
+By the skin of your _|teeth|Only just; barely
+Caught between a rock and a hard _|place|Facing two equally bad choices
+Play devil's _|advocate|Argue the opposite view for the sake of debate
+Don't look a gift horse in the _|mouth|Don't find fault with a present
+Fit as a _|fiddle|In excellent health
+Go down in _|flames|Fail spectacularly
+Leave no stone _|unturned|Search everywhere possible
+Let the chips fall where they _|may|Accept whatever happens
+To make a long story _|short|Giving only the main points
+There's a method to the _|madness|A sensible reason behind strange behavior
+Not playing with a full _|deck|Not very bright
+Once bitten, twice _|shy|A bad experience makes you cautious
+Let's play it by _|ear|Decide as we go
+Shape up or ship _|out|Improve or leave
+That ship has _|sailed|The opportunity is gone
+The pot calling the kettle _|black|Criticizing someone for a fault you share
+There's no such thing as a free _|lunch|Everything has a hidden cost
+Throw caution to the _|wind|Take a risk without worrying
+Weather the _|storm|Get through a difficult period
+You can lead a horse to water, but you can't make it _|drink|You can offer help but can't force anyone to take it
+All bark and no _|bite|Threatening but harmless
+At the drop of a _|hat|Immediately, without hesitating
+Don't burn your _|bridges|Don't ruin a relationship you may need later
+Cat got your _|tongue|Why aren't you saying anything?
+Close, but no _|cigar|Nearly successful, but not quite
+The boy who cried _|wolf|Someone whose false alarms mean nobody believes them
+Elvis has left the _|building|The show is over
+It fell on deaf _|ears|Nobody paid attention to it
+Give them the benefit of the _|doubt|Trust someone without proof
+Back to the drawing _|board|Start planning again after a failure
+I have a bone to _ with you|pick|I have a complaint to raise
+I heard it through the _|grapevine|Learned it from gossip
+In the heat of the _|moment|While carried away by emotion
+It's not rocket _|science|It isn't complicated
+Last but not _|least|Final, yet just as important
+Go for the low-hanging _|fruit|Take the easiest targets first
+Struggling to make ends _|meet|Earning barely enough to live on
+No strings _|attached|Without conditions
+Put your cards on the _|table|Be open about your plans
+Don't rain on my _|parade|Don't spoil my moment
+Saved by the _|bell|Rescued at the last second
+A skeleton in the _|closet|A hidden, embarrassing secret
+Take the bull by the _|horns|Tackle a problem directly
+The devil is in the _|details|Small things cause the big problems
+The whole nine _|yards|Everything; all of it
+Up the creek without a _|paddle|In serious trouble with no way out
+Your guess is as good as _|mine|I don't know either
+Bend over _|backwards|Try extremely hard to help
+Blow off some _|steam|Release anger or stress
+Burst someone's _|bubble|Destroy a happy illusion
+Cool as a _|cucumber|Very calm
+Get your ducks in a _|row|Get organized
+Go against the _|grain|Do the opposite of what's expected
+Head in the _|clouds|Daydreaming
+Bury your head in the _|sand|Refuse to face an obvious problem
+In a _|nutshell|In very few words
+In the nick of _|time|Just before it's too late
+Keep your eyes _|peeled|Watch carefully
+Make a mountain out of a _|molehill|Exaggerate a small problem
+A needle in a _|haystack|Something nearly impossible to find
+Paint the town _|red|Go out and celebrate wildly
+Put your best foot _|forward|Make the best possible impression
+As a rule of _|thumb|As a rough practical guide
+I smell a _|rat|I suspect something is wrong
+Start from _|scratch|Begin with nothing
+Stick to your _|guns|Refuse to change your position
+I'll take a rain _|check|Decline now but accept later
+Tie the _|knot|Get married
+Twist someone's _|arm|Persuade someone who is reluctant
+Water under the _|bridge|Past trouble that no longer matters
+A wolf in sheep's _|clothing|A dangerous person pretending to be harmless
+A watched pot never _|boils|Time drags when you wait impatiently
+Absence makes the heart grow _|fonder|Being apart strengthens affection
+Beggars can't be _|choosers|If you need help, take what's offered
+Familiarity breeds _|contempt|Knowing someone too well leads to disrespect
+Fortune favors the _|bold|Courage is rewarded
+Good things come to those who _|wait|Patience is rewarded
+Necessity is the mother of _|invention|Need drives creativity
+People in glass houses shouldn't throw _|stones|Don't criticize others for faults you share
+The squeaky wheel gets the _|grease|Whoever complains loudest gets the attention
+Too many cooks spoil the _|broth|Too many people in charge ruin the result
+Strike while the iron is _|hot|Act while the chance is there
+Don't throw the baby out with the _|bathwater|Don't lose something good while getting rid of the bad
+Burning the candle at both _|ends|Exhausting yourself by doing too much
+Hook, line, and _|sinker|Completely fooled
+Head over _|heels|Completely in love
+Bring home the _|bacon|Earn the household income
+Crying crocodile _|tears|Pretending to be sad
+Left with egg on your _|face|Looking foolish
+Selling like hot _|cakes|Selling very quickly
+Walking on _|eggshells|Being extremely careful not to upset someone
+I have bigger fish to _|fry|More important things to do
+A storm in a _|teacup|A big fuss about something small
+Not my cup of _|tea|Not something I enjoy
+Like a bull in a china _|shop|Clumsy in a delicate situation
+Let your hair _|down|Relax and enjoy yourself
+Got up on the wrong side of the _|bed|Grumpy from the start of the day
+Knock on _|wood|Said to keep bad luck away
+Long time no _|see|It has been a while
+Don't put the cart before the _|horse|Don't do things in the wrong order
+Only scratching the _|surface|Dealing with a small part of something
+Throw someone under the _|bus|Sacrifice someone to protect yourself
+Another one bites the _|dust|Another one fails or falls
+Quit cold _|turkey|Stop a habit suddenly and completely
+A couch _|potato|A lazy person who watches lots of TV
+Driving me up the _|wall|Annoying me intensely
+Don't rock the _|boat|Don't cause trouble by changing things
+Steal the _|show|Get all the attention
+It gets under my _|skin|It irritates me deeply
+Go with the _|flow|Accept things as they come
+It won't break the _|bank|It isn't too expensive
+Sweep it under the _|rug|Hide a problem
+Roll with the _|punches|Adapt to difficulties
+Light at the end of the _|tunnel|A sign that a hard time is nearly over
+Lightning never strikes _|twice|The same rare thing won't happen again
+Jack of all trades, master of _|none|Decent at many things, expert at nothing
+Easy come, easy _|go|What arrives without effort is lost without regret
+All that glitters is not _|gold|Not everything that looks valuable is
+Don't shoot the _|messenger|Don't blame the person who brings bad news
+The straw that broke the camel's _|back|The final small burden that makes everything collapse
+A bolt from the _|blue|A complete surprise
+The buck stops _|here|Responsibility ends with me
+Eat humble _|pie|Admit you were wrong
+Kill them with _|kindness|Disarm hostility by being nice
+Hang in _|there|Don't give up
+Keep your chin _|up|Stay positive
+A wild goose _|chase|A hopeless search
+`;
+const HARD = `
+Bob's your _|uncle|And there you have it
+Dead as a _|doornail|Completely dead
+The bee's _|knees|An excellent person or thing
+Carrying coals to _|Newcastle|Supplying something to a place that already has plenty
+Hoist with his own _|petard|Harmed by his own scheme
+In for a penny, in for a _|pound|Having started, you may as well go all the way
+Kick the can down the _|road|Put off dealing with a problem
+Loose lips sink _|ships|Careless talk causes damage
+Neither fish nor _|fowl|Not clearly one thing or another
+Penny wise and pound _|foolish|Careful with small sums, wasteful with large ones
+Pride comes before a _|fall|Overconfidence leads to failure
+Put the cat among the _|pigeons|Cause a stir
+Rob Peter to pay _|Paul|Settle one debt by creating another
+Separate the wheat from the _|chaff|Tell what is valuable from what is worthless
+The proof of the pudding is in the _|eating|You only know the quality by trying it
+A red _|herring|A misleading clue
+Sour _|grapes|Pretending to dislike what you can't have
+A white _|elephant|A costly possession that is useless
+A flash in the _|pan|A brief success that is never repeated
+A feather in your _|cap|An achievement to be proud of
+A fly in the _|ointment|A small flaw that spoils the whole thing
+Buying a pig in a _|poke|Purchasing something without inspecting it
+All hat and no _|cattle|All talk and no substance
+At sixes and _|sevens|In a state of confusion
+Bats in the _|belfry|Eccentric
+Beyond the _|pale|Outside acceptable behavior
+Champing at the _|bit|Impatient to get started
+A cock and bull _|story|An unbelievable tale
+Dressed to the _|nines|Wearing very fancy clothes
+Dyed in the _|wool|Holding fixed, unchangeable opinions
+Flotsam and _|jetsam|Odds and ends; discarded things
+Gilding the _|lily|Decorating something that is already fine
+Going off half-_|cocked|Acting without proper preparation
+Hair of the _|dog|A drink taken to cure a hangover
+Living high on the _|hog|Living in luxury
+Keep your powder _|dry|Stay ready for action
+Know which side your bread is _|buttered|Know where your advantage lies
+Lock, stock, and _|barrel|Everything; completely
+Make hay while the sun _|shines|Take advantage of good conditions
+Mind your Ps and _|Qs|Watch your manners
+No rest for the _|wicked|The work never stops
+Pay through the _|nose|Pay far too much
+Pushing up _|daisies|Dead and buried
+Read them the riot _|act|Give a stern warning
+Throw down the _|gauntlet|Issue a challenge
+The salt of the _|earth|Honest, dependable people
+Sold down the _|river|Betrayed
+Skin in the _|game|A personal stake in the outcome
+Spick and _|span|Perfectly clean and tidy
+Take a leaf out of someone's _|book|Copy someone's good example
+The whole kit and _|caboodle|Everything
+Till the cows come _|home|For a very long time
+Tilting at _|windmills|Fighting imaginary enemies
+Grasp the _|nettle|Tackle a difficulty boldly
+Nail your colours to the _|mast|Declare your position openly
+Tarred with the same _|brush|Assumed to share someone else's faults
+The world is your _|oyster|You can do anything you want
+Thick as _|thieves|Very close friends
+Third time's the _|charm|The third attempt will succeed
+Don't upset the apple _|cart|Don't spoil a settled arrangement
+That show has jumped the _|shark|Passed its peak and started declining
+Pour oil on troubled _|waters|Calm a tense situation
+Still waters run _|deep|Quiet people often have hidden depths
+Empty vessels make the most _|noise|Foolish people talk the most
+A rolling stone gathers no _|moss|Someone always on the move never settles
+Many hands make light _|work|Shared tasks are finished faster
+The road to hell is paved with good _|intentions|Meaning well isn't enough
+A fool and his money are soon _|parted|Foolish people waste what they have quickly
+Give someone short _|shrift|Give little attention or sympathy
+Waiting with bated _|breath|Waiting anxiously
+A Pyrrhic _|victory|A win that costs too much
+Crossing the _|Rubicon|Passing the point of no return
+Achilles' _|heel|A single fatal weakness
+Open Pandora's _|box|Start something that causes many unforeseen problems
+The sword of _|Damocles|A constant looming threat
+Between Scylla and _|Charybdis|Caught between two dangers
+Resting on your _|laurels|Relying on past achievements instead of trying
+Hobson's _|choice|No real alternative at all
+Fiddling while Rome _|burns|Ignoring a crisis to do something trivial
+Cut from the same _|cloth|Very similar in character
+Washing your dirty linen in _|public|Discussing private problems openly
+A dog in the _|manger|Someone who keeps from others what they can't use themselves
+Clutching at _|straws|Trying anything out of desperation
+Led up the garden _|path|Deceived
+Tongue in _|cheek|Not meant seriously
+Can't hold a _ to it|candle|Is nowhere near as good
+Keep the wolf from the _|door|Have just enough to avoid hunger
+Let the genie out of the _|bottle|Unleash something that can't be undone
+Shooting the _|breeze|Chatting idly
+Paddle your own _|canoe|Be independent
+Sowing your wild _|oats|Having youthful adventures
+Feather your own _|nest|Enrich yourself at others' expense
+The chickens have come home to _|roost|Past mistakes are now causing trouble
+Pie in the _|sky|A pleasant but unrealistic hope
+Hanging by a _|thread|In a very precarious state
+Nip it in the _|bud|Stop a problem early
+Fair to _|middling|Average
+Hue and _|cry|A loud public outcry
+Kith and _|kin|Friends and family
+Part and _|parcel|An essential piece of something
+Gone to rack and _|ruin|Fallen into complete decay
+Null and _|void|Having no legal force
+At your beck and _|call|Always ready to obey
+Bag and _|baggage|With all one's belongings
+As different as chalk and _|cheese|Completely unlike each other
+The short end of the _|stick|The worse side of a deal
+The spitting _|image|An exact likeness
+A square peg in a round _|hole|Someone who doesn't fit their role
+A hard nut to _|crack|A difficult problem or person
+Learn the _|ropes|Understand how things are done
+Batten down the _|hatches|Prepare for trouble
+It's all plain _|sailing|Smooth and easy progress
+Keep your nose to the _|grindstone|Work hard without stopping
+Pull yourself up by your _|bootstraps|Succeed through your own effort
+Throw a spanner in the _|works|Disrupt a plan
+Cut the _|mustard|Be good enough
+`;
+
+const parse = (src, tier) => src.trim().split("\n").map(line => {
+  const [t, a, m] = line.split("|").map(s => s.trim());
+  return { t, a, m, tier };
+});
+const T = { e: parse(EASY, "e"), m: parse(MEDIUM, "m"), h: parse(HARD, "h") };
+const ALL = [...T.e, ...T.m, ...T.h];
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const letters = s => String(s).toLowerCase().replace(/[^a-z]/g, "");
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(arr, seed) {
+  const rnd = mulberry32(seed), a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// Days since puzzle #1, counted on the player's own calendar.
+function dayIndex(now = new Date()) {
+  return Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - EPOCH) / 864e5));
+}
+// A tier is dealt out k per day from one shuffle, so no idiom repeats until the tier runs out.
+function pick(tier, k, day, salt) {
+  const perCycle = Math.floor(tier.length / k);
+  const cycle = Math.floor(day / perCycle), slot = day % perCycle;
+  return shuffled(tier, salt + cycle * 7919).slice(slot * k, slot * k + k);
+}
+function dailySet(day) {
+  return [...pick(T.e, 3, day, 11), ...pick(T.m, 4, day, 23), ...pick(T.h, 3, day, 37)];
+}
+function rankDaily(n) {
+  if (n >= 10) return "The bee's knees";
+  if (n === 9) return "Close, but no cigar";
+  if (n >= 7) return "On the ball";
+  if (n >= 5) return "Getting the hang of it";
+  if (n >= 3) return "A bit rusty";
+  return "Barking up the wrong tree";
+}
+function rankEndless(n) {
+  if (n >= 40) return "The bee's knees";
+  if (n >= 20) return "On a roll";
+  if (n >= 10) return "On the ball";
+  if (n >= 5) return "Getting the hang of it";
+  return "Barking up the wrong tree";
+}
+
+/* ---------- Blep the cat and the little icons ---------- */
+const PAL = `<svg viewBox="0 0 120 104" aria-hidden="true">
+  <g class="sparks">
+    <path class="spark s1" d="M13 20l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4L4 29l6.4-2.6z"/>
+    <path class="spark s2" d="M108 8l2.1 5.2 5.2 2.1-5.2 2.1-2.1 5.2-2.1-5.2-5.2-2.1 5.2-2.1z"/>
+    <path class="spark s3" d="M112 44l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>
+  </g>
+  <g class="body">
+    <path class="ear" d="M24 46L27 17Q29 11 35 14L54 28Z"/>
+    <path class="ear" d="M96 46L93 17Q91 11 85 14L66 28Z"/>
+    <path class="ear-in" d="M30.5 33L32 22.5L41 29Z"/>
+    <path class="ear-in" d="M89.5 33L88 22.5L79 29Z"/>
+    <ellipse class="fur" cx="60" cy="62" rx="47" ry="37"/>
+    <ellipse class="blush" cx="29" cy="73" rx="7" ry="4.5"/>
+    <ellipse class="blush" cx="91" cy="73" rx="7" ry="4.5"/>
+    <path class="whisk" d="M4 60h10M5 69l9-2M116 60h-10M115 69l-9-2"/>
+    <g class="eyes-idle"><circle cx="43" cy="59" r="5"/><circle cx="77" cy="59" r="5"/><circle class="glint" cx="44.8" cy="57.2" r="1.7"/><circle class="glint" cx="78.8" cy="57.2" r="1.7"/></g>
+    <path class="eyes-happy" d="M37 61q6-9 12 0M71 61q6-9 12 0"/>
+    <path class="eyes-sad" d="M38 55l9 4.5-9 4.5M82 55l-9 4.5 9 4.5"/>
+    <path class="tongue" d="M56 70.5h8v6a4 4 0 0 1-8 0z"/>
+    <path class="mouth" d="M52 69q4 5 8 0q4 5 8 0"/>
+    <path class="mouth-sad" d="M53 75q7-6 14 0"/>
+    <path class="tear" d="M33 65q-3.4 5.5 0 7.6q3.4-2.1 0-7.6z"/>
+  </g>
+</svg>`;
+const STAR = "M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z";
+const HEART = "M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6C20.5 15 12 20.5 12 20.5z";
+const icon = (kind, on) => `<svg class="ico ${kind}${on ? " on" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${kind === "star" ? STAR : HEART}"/></svg>`;
+const PROMPTS = ["How does this one end?", "It's on the tip of your tongue.", "You know this one.", "Go on, finish it.", "What comes next?"];
+
+/* ---------- State ---------- */
+const KEY = "tip-of-the-tongue.v1";
+let S, SET = [], busy = false, autoT = null, autoI = null;
+
+function freshDaily(day) {
+  return { day, i: 0, marks: [], hints: HINTS, tries: 0, hinted: false, typed: "", shown: false, done: false };
+}
+function freshEndless() {
+  const seed = (Math.random() * 2 ** 31) | 0, ne = T.e.length;
+  const easy = shuffled([...Array(ne).keys()], seed);
+  const rest = shuffled([...easy.slice(3), ...Array.from({ length: ALL.length - ne }, (_, k) => k + ne)], seed ^ 0x9e3779b9);
+  return { n: ALL.length, order: [...easy.slice(0, 3), ...rest], i: 0, marks: [], missed: [], hints: HINTS, tries: 0,
+           hinted: false, typed: "", shown: false, done: false, misses: 0, score: 0 };
+}
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const run = () => S.mode === "daily" ? S.daily : S.endless;
+const cur = () => S.mode === "daily" ? SET[Math.min(S.daily.i, DAILY_N - 1)] : ALL[S.endless.order[S.endless.i]];
+const isLast = r => S.mode === "daily" ? r.marks.length >= DAILY_N : (r.misses >= LIVES || r.i >= r.order.length - 1);
+const lastMark = r => r.marks[r.marks.length - 1];
+const liveStreak = () => S.stats.lastDone >= dayIndex() - 1 ? S.stats.streak : 0;
+
+/* ---------- Play screen ---------- */
+function renderIdiom(pop) {
+  const r = run(), it = cur(), ans = letters(it.a), lock = r.hinted ? 1 : 0;
+  const mark = r.shown ? lastMark(r) : "";
+  const shown = r.shown ? ans : ans.slice(0, lock) + r.typed;
+  const [pre, post = ""] = it.t.split("_");
+  let html = esc(pre) + `<span class="word${ans.length >= 9 ? " long" : ""}">`;
+  for (let k = 0; k < ans.length; k++) {
+    let cls = "tile";
+    if (mark) cls += " " + mark;
+    else if (k < lock) cls += " lock";
+    else if (k === shown.length) cls += " next";
+    else if (pop && k === shown.length - 1) cls += " pop";
+    html += `<span class="${cls}" style="--k:${k}">${shown[k] ? esc(shown[k]) : "&nbsp;"}</span>`;
+  }
+  $("idiom").innerHTML = html + "</span>" + esc(post);
+  $("entry").setAttribute("aria-label", `Missing word, ${ans.length} letters`);
+}
+function renderStrip() {
+  const r = run();
+  let html = '<span class="grp">';
+  if (S.mode === "daily") {
+    for (let k = 0; k < DAILY_N; k++) html += `<span class="sq ${r.marks[k] || (k === r.marks.length ? "now" : "")}"></span>`;
+  } else {
+    html += `<span class="tally">${r.score} finished</span></span><span class="grp">`;
+    for (let k = 0; k < LIVES; k++) html += icon("heart", k < LIVES - r.misses);
+  }
+  html += '</span><span class="grp">';
+  for (let k = 0; k < HINTS; k++) html += icon("star", k < r.hints);
+  $("strip").innerHTML = html + "</span>";
+  $("strip").setAttribute("aria-label", `${r.hints} hints left` + (S.mode === "endless" ? `, ${LIVES - r.misses} misses left` : ""));
+}
+function nextLabel(seconds) {
+  const base = isLast(run()) ? "See my score" : "Next idiom";
+  $("next-label").textContent = seconds ? `${base} · ${seconds}` : base;
+}
+function renderButtons() {
+  const r = run(), ans = letters(cur().a), need = ans.length - (r.hinted ? 1 : 0);
+  $("guess").hidden = $("hint").hidden = $("skip").hidden = r.shown;
+  $("next").hidden = !r.shown;
+  $("guess").disabled = !r.shown && r.typed.length < need;
+  $("hint").disabled = r.hinted || r.hints <= 0;
+  $("hint").textContent = r.hints > 0 ? `Hint · ${r.hints} left` : "No hints left";
+  if (!autoT) nextLabel(0);
+  $("tap").hidden = r.shown;
+}
+function playLine(r) {
+  if (r.shown) return { g: "Yes! First try.", y: "Got it on the second try!", r: "Aw, that one got away." }[lastMark(r)];
+  if (r.tries > 0) return "Not that one. One try left!";
+  if (r.hinted) return "There's your first letter. The note says what it means.";
+  if (r.i === 0 && !r.marks.length) return S.mode === "daily"
+    ? "Finish the idiom! Two tries on each one, three hints for the whole run."
+    : "No finish line here. The run ends on your third miss.";
+  return PROMPTS[r.i % PROMPTS.length];
+}
+function renderPlay() {
+  const r = run(), it = cur();
+  renderStrip();
+  $("count").textContent = S.mode === "daily" ? `Idiom ${Math.min(r.i + 1, DAILY_N)} of ${DAILY_N}` : `Idiom ${r.i + 1}`;
+  renderIdiom(false);
+  $("meaning").hidden = !(r.hinted || r.shown);
+  $("meaning-text").textContent = it.m;
+  $("note").textContent = playLine(r);
+  $("pal-play").dataset.mood = r.shown ? (lastMark(r) === "r" ? "sad" : "happy") : "idle";
+  if ($("entry").value !== r.typed) $("entry").value = r.typed;
+  renderButtons();
+}
+function focusEntry() { try { $("entry").focus({ preventScroll: true }); } catch (e) {} }
+
+// After a correct answer the Next button fills up for AUTO_S seconds, then moves on. A tap or Enter skips the wait.
+function stopAuto() {
+  clearTimeout(autoT); clearInterval(autoI); autoT = autoI = null;
+  $("next").classList.remove("auto");
+}
+function armAuto() {
+  stopAuto();
+  const r = run();
+  if (!r.shown || r.done || lastMark(r) === "r") return;
+  let left = AUTO_S;
+  const btn = $("next");
+  btn.style.setProperty("--auto", AUTO_S + "s");
+  void btn.offsetWidth; btn.classList.add("auto");
+  nextLabel(left);
+  autoI = setInterval(() => { left--; if (left > 0) nextLabel(left); }, 1000);
+  autoT = setTimeout(next, AUTO_S * 1000);
+}
+
+function settle(mark) {
+  const r = run();
+  r.marks.push(mark);
+  r.shown = true; r.typed = "";
+  if (S.mode === "endless") {
+    if (mark === "r") { r.misses++; r.missed.push(r.order[r.i]); } else r.score++;
+  }
+  persist();
+  renderPlay();
+  armAuto();
+}
+function guess() {
+  const r = run();
+  if (busy || r.shown || r.done) return;
+  const ans = letters(cur().a), lock = r.hinted ? 1 : 0;
+  if (r.typed.length < ans.length - lock) { $("note").textContent = "Fill in every letter first."; return; }
+  if (ans.slice(0, lock) + r.typed === ans) return settle(r.tries === 0 ? "g" : "y");
+  r.tries++;
+  if (r.tries >= TRIES) return settle("r");
+  busy = true;
+  $("note").textContent = "Not that one. One try left!";
+  $("pal-play").dataset.mood = "oops";
+  const word = $("idiom").querySelector(".word");
+  if (word) word.classList.add("shake");
+  r.typed = ""; persist();
+  setTimeout(() => { busy = false; renderPlay(); }, 460);
+}
+function hint() {
+  const r = run();
+  if (busy || r.shown || r.hinted || r.hints <= 0) return;
+  const ans = letters(cur().a);
+  r.hints--; r.hinted = true;
+  if (r.typed[0] === ans[0]) r.typed = r.typed.slice(1);
+  r.typed = r.typed.slice(0, ans.length - 1);
+  persist(); renderPlay(); focusEntry();
+}
+function next() {
+  const r = run();
+  stopAuto();
+  if (!r.shown) return;
+  if (isLast(r)) {
+    r.done = true; r.shown = false;
+    if (S.mode === "daily") {
+      const st = S.stats;
+      if (st.lastDone !== r.day) {
+        st.streak = st.lastDone === r.day - 1 ? st.streak + 1 : 1;
+        st.max = Math.max(st.max, st.streak); st.lastDone = r.day; st.played++;
+      }
+    } else S.stats.best = Math.max(S.stats.best, r.score);
+    persist(); render(); window.scrollTo(0, 0);
+    return;
+  }
+  r.i++; r.tries = 0; r.hinted = false; r.typed = ""; r.shown = false;
+  persist(); render();
+  if (document.activeElement !== $("entry")) focusEntry();
+}
+
+/* ---------- Score screen ---------- */
+const EMOJI = { g: "\u{1F7E9}", y: "\u{1F7E8}", r: "\u2B1B" };
+function shareText() {
+  const r = run(), tail = "\n\nCan you finish the idiom?" + (SHARE_URL ? "\n" + SHARE_URL : "");
+  if (S.mode === "daily") {
+    const score = r.marks.filter(m => m !== "r").length, used = HINTS - r.hints;
+    return `Tip of the Tongue #${r.day + 1}\n${score}/${DAILY_N} · ${rankDaily(score)}\n${r.marks.map(m => EMOJI[m]).join("")}\n`
+      + (used ? "\u{1F4A1}".repeat(used) + (used === 1 ? " 1 hint used" : ` ${used} hints used`) : "No hints used") + tail;
+  }
+  return `Tip of the Tongue, endless mode\nI finished ${r.score} idiom${r.score === 1 ? "" : "s"} before my third miss.\n${rankEndless(r.score)}`
+    + "\n\nCan you beat that?" + (SHARE_URL ? "\n" + SHARE_URL : "");
+}
+const full = it => { const [pre, post = ""] = it.t.split("_"); return `${esc(pre)}<b>${esc(it.a)}</b>${esc(post)}`; };
+function renderResult() {
+  const r = run(), daily = S.mode === "daily", st = S.stats;
+  const score = daily ? r.marks.filter(m => m !== "r").length : r.score;
+  $("r-eyebrow").textContent = daily ? `Today · No. ${r.day + 1}` : "Endless run";
+  $("r-score").textContent = score;
+  $("r-of").textContent = daily ? `/${DAILY_N}` : "";
+  $("r-rank").textContent = (daily ? rankDaily(score) : rankEndless(score)) + "!";
+  $("pal-result").dataset.mood = (daily ? score >= 7 : score >= 10) ? "happy" : (daily ? score <= 3 : score < 5) ? "sad" : "idle";
+  $("r-grid").hidden = $("r-legend").hidden = !daily;
+  $("r-grid").innerHTML = daily ? r.marks.map(m => `<span class="sq ${m}"></span>`).join("") : "";
+  const stats = daily
+    ? [[HINTS - r.hints, "hints used"], [liveStreak(), "day streak"], [st.max, "best streak"], [st.played, "days played"]]
+    : [[score, "idioms finished"], [HINTS - r.hints, "hints used"], [st.best, "your best run"]];
+  $("r-stats").innerHTML = stats.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join("");
+  const text = shareText();
+  $("r-text").textContent = text;
+  $("tweet").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+  $("copy").textContent = "Copy score";
+  $("r-more").textContent = daily ? "Play endless mode" : "Play another run";
+  $("r-back").hidden = daily || !S.daily.done;
+  $("r-next").hidden = !daily;
+  tick();
+  const rows = daily ? SET.map((it, k) => [it, r.marks[k]]) : r.missed.map(ix => [ALL[ix], "r"]);
+  $("r-list-title").textContent = daily ? "Today's idioms" : "The ones that got away";
+  $("r-review").hidden = !rows.length;
+  $("r-list").innerHTML = rows.map(([it, m]) =>
+    `<li><span class="sq ${m}"></span><p class="full">${full(it)}</p><p class="mean">${esc(it.m)}</p></li>`).join("");
+}
+function tick() {
+  if (!S || S.mode !== "daily" || !S.daily.done) return;
+  const now = new Date(), end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const s = Math.max(0, Math.floor((end - now) / 1000)), p = n => String(n).padStart(2, "0");
+  $("r-next").textContent = `New idioms in ${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
+}
+
+/* ---------- Shell ---------- */
+function render() {
+  const today = dayIndex();
+  if (S.daily.day !== today && (S.daily.done || !S.daily.marks.length)) { S.daily = freshDaily(today); SET = dailySet(today); persist(); }
+  $("tab-daily").setAttribute("aria-pressed", S.mode === "daily");
+  $("tab-endless").setAttribute("aria-pressed", S.mode === "endless");
+  $("tab-daily").textContent = `Today · No. ${S.daily.day + 1}`;
+  const streak = liveStreak();
+  $("streak").hidden = !streak;
+  $("streak").textContent = `Streak ${streak}`;
+  const done = run().done;
+  $("play").hidden = done; $("result").hidden = !done;
+  if (done) renderResult(); else renderPlay();
+}
+function setMode(mode) {
+  stopAuto();
+  S.mode = mode; busy = false; persist(); render();
+  if (!run().done) { armAuto(); focusEntry(); }
+}
+
+function start(data) {
+  S = (data && data.S) || load() || {};
+  S.mode = S.mode === "endless" ? "endless" : "daily";
+  S.stats = Object.assign({ streak: 0, max: 0, lastDone: -9, played: 0, best: 0 }, S.stats);
+  const today = dayIndex();
+  if (!S.daily || !Array.isArray(S.daily.marks) || S.daily.day !== today) S.daily = freshDaily(today);
+  if (!S.endless || S.endless.n !== ALL.length || !Array.isArray(S.endless.order)) S.endless = freshEndless();
+  SET = dailySet(S.daily.day);
+  $("pal-play").innerHTML = $("pal-result").innerHTML = PAL;
+  render();
+  if (!run().done) { armAuto(); if (matchMedia("(pointer:fine)").matches) focusEntry(); }
+}
+
+$("entry").addEventListener("input", () => {
+  const r = run(), box = $("entry");
+  if (busy || r.shown || r.done) { box.value = r.typed; return; }
+  const max = letters(cur().a).length - (r.hinted ? 1 : 0);
+  const v = letters(box.value).slice(0, max);
+  if (box.value !== v) box.value = v;
+  const grew = v.length > r.typed.length;
+  r.typed = v; persist();
+  renderIdiom(grew); renderButtons();
+});
+// Enter guesses; once the answer is showing, Enter moves on.
+$("form").addEventListener("submit", e => { e.preventDefault(); if (run().shown) next(); else guess(); });
+// Keep the keyboard open on phones when a button is tapped.
+for (const id of ["guess", "hint", "skip", "next"]) $(id).addEventListener("mousedown", e => e.preventDefault());
+$("hint").addEventListener("click", hint);
+$("skip").addEventListener("click", () => { const r = run(); if (!busy && !r.shown && !r.done) settle("r"); });
+$("next").addEventListener("click", next);
+$("tab-daily").addEventListener("click", () => setMode("daily"));
+$("tab-endless").addEventListener("click", () => setMode("endless"));
+$("r-more").addEventListener("click", () => { if (S.mode === "endless") S.endless = freshEndless(); setMode("endless"); window.scrollTo(0, 0); });
+$("r-back").addEventListener("click", () => { setMode("daily"); window.scrollTo(0, 0); });
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("r-text").textContent); $("copy").textContent = "Copied"; }
+  catch (e) {
+    const sel = getSelection(), range = document.createRange();
+    range.selectNodeContents($("r-text")); sel.removeAllRanges(); sel.addRange(range);
+    $("copy").textContent = "Selected. Now copy it";
+  }
+});
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S && dayIndex() !== S.daily.day) render(); });
+
+window.claude?.hot?.snapshot?.(() => ({ S }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
